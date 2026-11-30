@@ -1,1 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDs do Tusk - JoJo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
 
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f0f0f0;
+            --pink: #ff7eb3;
+            --pink-hover: #ff9a9e;
+            --purple: #8a2be2;
+            --border: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p.subtitle {
+            color: #888;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pink);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--pink);
+        }
+
+        .btn-copy-all {
+            background-color: var(--purple);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-copy-all:hover {
+            background-color: #9b4dff;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid transparent;
+            transition: border-left 0.2s;
+        }
+
+        .item:hover {
+            border-left: 3px solid var(--pink);
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-name {
+            font-size: 0.85rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .item-id {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .btn-copy {
+            background-color: transparent;
+            color: var(--pink);
+            border: 1px solid var(--pink);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--pink);
+            color: #000;
+        }
+
+        .btn-copy.copied {
+            background-color: #4CAF50;
+            border-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>IDs do Tusk</h1>
+    <p class="subtitle">Clique para copiar os códigos</p>
+
+    <div class="container" id="grid-container">
+        <!-- O JavaScript vai preencher isso automaticamente -->
+    </div>
+
+    <script>
+        // Dados organizados
+        const tuskData = {
+            "Act 1": [
+                { name: "head mesh", id: "76032636251873" },
+                { name: "head texture", id: "124718332948047" },
+                { name: "Torso mesh", id: "137970098554138" },
+                { name: "Torso texture", id: "113911568906169" },
+                { name: "Larm Mesh", id: "134276271515711" },
+                { name: "Rarm Mesh", id: "108080270909288" },
+                { name: "arm texture", id: "107857995377220" }
+            ],
+            "Act 2": [
+                { name: "head mesh", id: "112197476034233" },
+                { name: "head texture", id: "123636885865718" },
+                { name: "Torso mesh", id: "125085926311602" },
+                { name: "Torso texture", id: "123636885865718" },
+                { name: "Larm Mesh", id: "131790363770122" },
+                { name: "Rarm Mesh", id: "108080270909288" },
+                { name: "arm texture", id: "123636885865718" }
+            ],
+            "Act 3": [
+                { name: "Torso mesh", id: "105777204722260" },
+                { name: "Torso texture", id: "72439976992114" },
+                { name: "Larm Mesh", id: "97106433691547" },
+                { name: "Rarm Mesh", id: "113358992919983" },
+                { name: "arm texture", id: "82644770914753" },
+                { name: "Lleg Mesh", id: "115249504929952" },
+                { name: "Rleg Mesh", id: "126215014911275" },
+                { name: "leg texture", id: "121298227130071" }
+            ],
+            "Act 4": [
+                { name: "Texture (Same for everything)", id: "92157208195046" },
+                { name: "Body Mesh id", id: "75943377054569" },
+                { name: "Arm Mesh id", id: "85811069113081" },
+                { name: "Leg Mesh id", id: "130962303300692" }
+            ]
+        };
+
+        const container = document.getElementById('grid-container');
+
+        // Função para criar os cards
+        for (const [actName, items] of Object.entries(tuskData)) {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            // Header do Card
+            const header = document.createElement('div');
+            header.className = 'card-header';
+            
+            const title = document.createElement('div');
+            title.className = 'card-title';
+            title.innerText = `Tusk ${actName}`;
+            
+            const copyAllBtn = document.createElement('button');
+            copyAllBtn.className = 'btn-copy-all';
+            copyAllBtn.innerText = 'Copiar Tudo';
+            copyAllBtn.onclick = () => {
+                let allText = `--- Tusk ${actName} ---\n`;
+                items.forEach(item => {
+                    allText += `${item.name}: ${item.id}\n`;
+                });
+                copyToClipboard(allText, copyAllBtn);
+            };
+
+            header.appendChild(title);
+            header.appendChild(copyAllBtn);
+            card.appendChild(header);
+
+            // Lista de Itens
+            items.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'item';
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'item-info';
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'item-name';
+                nameSpan.innerText = item.name;
+
+                const idSpan = document.createElement('span');
+                idSpan.className = 'item-id';
+                idSpan.innerText = item.id;
+
+                infoDiv.appendChild(nameSpan);
+                infoDiv.appendChild(idSpan);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'btn-copy';
+                copyBtn.innerText = 'Copiar';
+                copyBtn.onclick = () => copyToClipboard(item.id, copyBtn);
+
+                itemDiv.appendChild(infoDiv);
+                itemDiv.appendChild(copyBtn);
+                card.appendChild(itemDiv);
+            });
+
+            container.appendChild(card);
+        }
+
+        // Função de Copiar
+        function copyToClipboard(text, btnElement) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btnElement.innerText;
+                btnElement.innerText = 'Copiado!';
+                btnElement.classList.add('copied');
+                
+                setTimeout(() => {
+                    btnElement.innerText = originalText;
+                    btnElement.classList.remove('copied');
+                }, 1500);
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+                alert('Falha ao copiar. Tente novamente.');
+            });
+        }
+    </script>
+</body>
+</html>
