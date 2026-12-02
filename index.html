@@ -1,291 +1,232 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IDs do Tusk - JoJo</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-Azure V3</title>
 
-        :root {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-color: #f0f0f0;
-            --pink: #ff7eb3;
-            --pink-hover: #ff9a9e;
-            --purple: #8a2be2;
-            --border: #333;
-        }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Poppins', sans-serif;
-        }
+body {
+  min-height: 100vh;
+  background: #020b18;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+.ocean {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 0%, #07527a, transparent 65%),
+    linear-gradient(#061c35, #020814);
+}
 
-        h1 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, var(--pink), var(--purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+.wave {
+  position: fixed;
+  width: 200%;
+  height: 200px;
+  left: -50%;
+  bottom: -120px;
+  border-radius: 45%;
+  background: #0786bd22;
+  animation: move 13s linear infinite;
+  z-index: -1;
+}
 
-        p.subtitle {
-            color: #888;
-            margin-bottom: 30px;
-            text-align: center;
-        }
+.wave.two {
+  animation-duration: 19s;
+  background: #00c8ff16;
+}
 
-        .container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            width: 100%;
-            max-width: 1200px;
-        }
+@keyframes move {
+  to { transform: rotate(360deg); }
+}
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-            transition: transform 0.2s;
-        }
+header {
+  text-align: center;
+  padding: 65px 15px 35px;
+}
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--pink);
-        }
+.logo {
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #8ceaff;
+  text-shadow: 0 0 25px #008cff;
+}
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 10px;
-        }
+.subtitle {
+  color: #80abc9;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 10px;
+}
 
-        .card-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--pink);
-        }
+.container {
+  width: 90%;
+  max-width: 600px;
+  margin: auto;
+}
 
-        .btn-copy-all {
-            background-color: var(--purple);
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.2s;
-        }
+.banner {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  border: 1px solid #36baff55;
+  box-shadow: 0 0 30px #008cff22;
+}
 
-        .btn-copy-all:hover {
-            background-color: #9b4dff;
-        }
+.card {
+  background: #0a2038e8;
+  border: 1px solid #3689b455;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(12px);
+  transition: .3s;
+}
 
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #2a2a2a;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 8px;
-            border-left: 3px solid transparent;
-            transition: border-left 0.2s;
-        }
+.card:hover {
+  border-color: #48caff;
+  transform: translateY(-3px);
+}
 
-        .item:hover {
-            border-left: 3px solid var(--pink);
-        }
+.game {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
 
-        .item-info {
-            display: flex;
-            flex-direction: column;
-        }
+.game img {
+  width: 53px;
+  height: 53px;
+  object-fit: cover;
+  border-radius: 12px;
+}
 
-        .item-name {
-            font-size: 0.85rem;
-            color: #aaa;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+.game h2 {
+  font-size: 15px;
+}
 
-        .item-id {
-            font-family: monospace;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #fff;
-        }
+.game p {
+  color: #80b5d5;
+  font-size: 10px;
+  margin-top: 6px;
+}
 
-        .btn-copy {
-            background-color: transparent;
-            color: var(--pink);
-            border: 1px solid var(--pink);
-            padding: 5px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
+.code {
+  background: #020b17;
+  padding: 14px;
+  border-radius: 9px;
+  color: #83dfff;
+  font-size: 12px;
+  border: 1px solid #174363;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin-bottom: 13px;
+}
 
-        .btn-copy:hover {
-            background-color: var(--pink);
-            color: #000;
-        }
+button {
+  width: 100%;
+  border: none;
+  padding: 14px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#087ab8,#00bce2);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-        .btn-copy.copied {
-            background-color: #4CAF50;
-            border-color: #4CAF50;
-            color: white;
-        }
-    </style>
+button:active {
+  transform: scale(.98);
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #54819d;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
 </head>
+
 <body>
 
-    <h1>IDs do Tusk</h1>
-    <p class="subtitle">Clique para copiar os códigos</p>
+<div class="ocean"></div>
+<div class="wave"></div>
+<div class="wave two"></div>
 
-    <div class="container" id="grid-container">
-        <!-- O JavaScript vai preencher isso automaticamente -->
+<header>
+  <div class="logo">W-AZURE V3</div>
+  <div class="subtitle">OCEAN SCRIPT LIBRARY</div>
+</header>
+
+<main class="container">
+
+  <img class="banner"
+  src="https://github.com/user-attachments/assets/8227b7cb-8762-4bae-a57e-6e32467b12ce"
+  alt="Blox Fruits">
+
+  <section class="card">
+    <div class="game">
+      <img src="https://github.com/user-attachments/assets/8227b7cb-8762-4bae-a57e-6e32467b12ce">
+      <div>
+        <h2>Kaitun [BLOX FRUITS]</h2>
+        <p>OCEAN COLLECTION • SCRIPT 01</p>
+      </div>
     </div>
 
-    <script>
-        // Dados organizados
-        const tuskData = {
-            "Act 1": [
-                { name: "head mesh", id: "76032636251873" },
-                { name: "head texture", id: "124718332948047" },
-                { name: "Torso mesh", id: "137970098554138" },
-                { name: "Torso texture", id: "113911568906169" },
-                { name: "Larm Mesh", id: "134276271515711" },
-                { name: "Rarm Mesh", id: "108080270909288" },
-                { name: "arm texture", id: "107857995377220" }
-            ],
-            "Act 2": [
-                { name: "head mesh", id: "112197476034233" },
-                { name: "head texture", id: "123636885865718" },
-                { name: "Torso mesh", id: "125085926311602" },
-                { name: "Torso texture", id: "123636885865718" },
-                { name: "Larm Mesh", id: "131790363770122" },
-                { name: "Rarm Mesh", id: "108080270909288" },
-                { name: "arm texture", id: "123636885865718" }
-            ],
-            "Act 3": [
-                { name: "Torso mesh", id: "105777204722260" },
-                { name: "Torso texture", id: "72439976992114" },
-                { name: "Larm Mesh", id: "97106433691547" },
-                { name: "Rarm Mesh", id: "113358992919983" },
-                { name: "arm texture", id: "82644770914753" },
-                { name: "Lleg Mesh", id: "115249504929952" },
-                { name: "Rleg Mesh", id: "126215014911275" },
-                { name: "leg texture", id: "121298227130071" }
-            ],
-            "Act 4": [
-                { name: "Texture (Same for everything)", id: "92157208195046" },
-                { name: "Body Mesh id", id: "75943377054569" },
-                { name: "Arm Mesh id", id: "85811069113081" },
-                { name: "Leg Mesh id", id: "130962303300692" }
-            ]
-        };
+    <div class="code" id="script1">loadstring(game:HttpGet("https://raw.githubusercontent.com/Janedoesigma/KeyMenu1-/main/kaitunLOLw-azurev3.lua"))()</div>
 
-        const container = document.getElementById('grid-container');
+    <button onclick="copyText('script1',this)">
+      COPIAR TEXTO
+    </button>
+  </section>
 
-        // Função para criar os cards
-        for (const [actName, items] of Object.entries(tuskData)) {
-            const card = document.createElement('div');
-            card.className = 'card';
+  <section class="card">
+    <div class="game">
+      <img src="https://github.com/user-attachments/assets/8227b7cb-8762-4bae-a57e-6e32467b12ce">
+      <div>
+        <h2>Auto Secret Quest [BLOX FRUITS]</h2>
+        <p>OCEAN COLLECTION • SCRIPT 02</p>
+      </div>
+    </div>
 
-            // Header do Card
-            const header = document.createElement('div');
-            header.className = 'card-header';
-            
-            const title = document.createElement('div');
-            title.className = 'card-title';
-            title.innerText = `Tusk ${actName}`;
-            
-            const copyAllBtn = document.createElement('button');
-            copyAllBtn.className = 'btn-copy-all';
-            copyAllBtn.innerText = 'Copiar Tudo';
-            copyAllBtn.onclick = () => {
-                let allText = `--- Tusk ${actName} ---\n`;
-                items.forEach(item => {
-                    allText += `${item.name}: ${item.id}\n`;
-                });
-                copyToClipboard(allText, copyAllBtn);
-            };
+    <div class="code" id="script2">loadstring(game:HttpGet("https://luarun.com/s/01a233e8-740c-788e-a07e-3cf5b758b432"))()</div>
 
-            header.appendChild(title);
-            header.appendChild(copyAllBtn);
-            card.appendChild(header);
+    <button onclick="copyText('script2',this)">
+      COPIAR TEXTO
+    </button>
+  </section>
 
-            // Lista de Itens
-            items.forEach(item => {
-                const itemDiv = document.createElement('div');
-                itemDiv.className = 'item';
+</main>
 
-                const infoDiv = document.createElement('div');
-                infoDiv.className = 'item-info';
-                
-                const nameSpan = document.createElement('span');
-                nameSpan.className = 'item-name';
-                nameSpan.innerText = item.name;
+<footer>
+  W-AZURE V3 • DEEP SEA INTERFACE
+</footer>
 
-                const idSpan = document.createElement('span');
-                idSpan.className = 'item-id';
-                idSpan.innerText = item.id;
+<script>
+function copyText(id,button) {
+  const text = document.getElementById(id).innerText;
 
-                infoDiv.appendChild(nameSpan);
-                infoDiv.appendChild(idSpan);
+  navigator.clipboard.writeText(text).then(() => {
+    button.innerText = "COPIADO!";
+    setTimeout(() => {
+      button.innerText = "COPIAR TEXTO";
+    },1500);
+  });
+}
+</script>
 
-                const copyBtn = document.createElement('button');
-                copyBtn.className = 'btn-copy';
-                copyBtn.innerText = 'Copiar';
-                copyBtn.onclick = () => copyToClipboard(item.id, copyBtn);
-
-                itemDiv.appendChild(infoDiv);
-                itemDiv.appendChild(copyBtn);
-                card.appendChild(itemDiv);
-            });
-
-            container.appendChild(card);
-        }
-
-        // Função de Copiar
-        function copyToClipboard(text, btnElement) {
-            navigator.clipboard.writeText(text).then(() => {
-                const originalText = btnElement.innerText;
-                btnElement.innerText = 'Copiado!';
-                btnElement.classList.add('copied');
-                
-                setTimeout(() => {
-                    btnElement.innerText = originalText;
-                    btnElement.classList.remove('copied');
-                }, 1500);
-            }).catch(err => {
-                console.error('Erro ao copiar: ', err);
-                alert('Falha ao copiar. Tente novamente.');
-            });
-        }
-    </script>
 </body>
 </html>
